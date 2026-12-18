@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+body { background: #f1f5f9; }
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.reveal { animation: reveal 0.35s ease-out both; }
+
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+.sheet-in { animation: sheet-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes push-in {
+  from { opacity: 0; transform: translateY(-120%); }
+  to { opacity: 1; transform: none; }
+}
+.push-in { animation: push-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Quick-action cards drift slowly so the eye finds them without noise. */
+@keyframes float-card {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(6px, -10px); }
+}
+.float-card { animation: float-card 7s ease-in-out infinite; }
+.float-card:hover { animation-play-state: paused; }
+
+.typing { display: inline-flex; gap: 3px; }
+.typing i { width: 5px; height: 5px; border-radius: 9999px; background: #94a3b8; animation: typing 1s infinite ease-in-out; }
+.typing i:nth-child(2) { animation-delay: 0.15s; }
+.typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typing { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .float-card, .typing i { animation: none; }
+}

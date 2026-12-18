@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "model": "claude-opus-5-5",
+    "recordedAt": "2026-12-18T07:04:01.348Z",
+    "recordedWith": "Blind run: the model got only the app's system prompt, tool definitions and the customer's messages; tools executed by the app's fake backend"
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "My mobile internet isn't working at home"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Let me check your account and the network at your home address."
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_internet_01",
+          "name": "get_account_summary",
+          "input": {}
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_internet_01",
+          "content": "{\"customer_name\":\"Alex Carter\",\"phone_number\":\"+1 (555) 014-2290\",\"home_address\":\"12 Harbor Street, Apt 4, Lakeside\",\"balance_usd\":3.4,\"plan\":\"Flex 15\",\"monthly_price_usd\":25,\"data_used_gb\":13.8,\"data_included_gb\":15,\"renews_on\":\"2026-12-22\",\"autopay\":false,\"pending_plan_change\":null}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_internet_02",
+          "name": "check_network_status",
+          "input": {
+            "address": "12 Harbor Street, Apt 4, Lakeside"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_internet_02",
+          "content": "{\"address\":\"12 Harbor Street, Apt 4, Lakeside\",\"status\":\"outage\",\"incident_id\":\"INC-48213\",\"affected\":\"Mobile data and 5G in the Harbor Street area (calls work)\",\"started_at\":\"2026-12-18T07:55:00Z\",\"estimated_fix_at\":\"2026-12-18T12:00:00Z\",\"cause\":\"Planned work on a cell tower ran over schedule\",\"outages_at_this_address_last_30_days\":3}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_internet_03",
+          "name": "open_app_screen",
+          "input": {
+            "screen": "network",
+            "button_label": "View network map"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_internet_03",
+          "content": "{\"shown\":true,\"screen\":\"Network status\"}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "It's not your phone: there is an outage on Harbor Street because planned tower work ran over, so mobile data and 5G are down while calls still work. The fix is expected by 12:00 UTC today, and you can follow it on the network map."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "This is the third time this month. I want some compensation."
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_internet_04",
+          "name": "handoff_to_agent",
+          "input": {
+            "reason": "compensation_or_refund",
+            "summary": "Customer has no mobile data at home (12 Harbor Street, Apt 4, Lakeside) due to outage INC-48213 (planned tower work overran, fix expected 12:00 UTC today). Network status shows 3 outages at this address in the last 30 days. Customer is asking for compensation."
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_internet_04",
+          "content": "{\"status\":\"queued\",\"agent\":\"Maya (Customer Care)\",\"estimated_wait\":\"about 1 minute\",\"customer_notified\":\"push when the agent replies\"}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "I'm sorry, three outages in a month is frustrating, and I can see all three on our records. I can't issue compensation myself, so I've passed your case to Maya from Customer Care with the details. She'll reply right here in this chat in about a minute, and you'll get a notification."
+        }
+      ]
+    }
+  ]
+}

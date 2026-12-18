@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "model": "claude-opus-5-5",
+    "recordedAt": "2026-12-18T07:03:55.615Z",
+    "recordedWith": "Blind run: the model got only the app's system prompt, tool definitions and the customer's messages; tools executed by the app's fake backend"
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "I keep running out of data. Which plan should I get?"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_plan_01",
+          "name": "get_plan_options",
+          "input": {}
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_plan_01",
+          "content": "{\"current_plan\":\"Flex 15\",\"data_used_last_3_months_gb\":[16.2,17.9,15.4],\"extra_data_bought_last_3_months_usd\":18,\"plans\":[{\"plan_id\":\"flex-15\",\"name\":\"Flex 15\",\"data_gb\":15,\"monthly_price_usd\":25,\"perks\":[\"Unlimited calls and texts\"]},{\"plan_id\":\"flex-40\",\"name\":\"Flex 40\",\"data_gb\":40,\"monthly_price_usd\":35,\"perks\":[\"Unlimited calls and texts\",\"Unused data rolls over one month\"]},{\"plan_id\":\"unlimited\",\"name\":\"Unlimited\",\"data_gb\":\"unlimited\",\"monthly_price_usd\":49,\"perks\":[\"Unlimited calls and texts\",\"Unlimited data, 5G priority\",\"10 GB of EU roaming\"]}]}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "You have used 15 to 18 GB a month on Flex 15 and spent $18 on extra data over the last 3 months. Flex 40 at $35 a month fits you best: 40 GB with rollover covers your usage with room to spare. Want me to switch you?"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "OK, switch me to that one"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_plan_02",
+          "name": "change_plan",
+          "input": {
+            "plan_id": "flex-40"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_plan_02",
+          "content": "{\"status\":\"scheduled\",\"new_plan\":\"Flex 40\",\"monthly_price_usd\":35,\"effective_on\":\"2026-12-22\"}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Done: Flex 40 is scheduled and starts on December 22 at $35 a month. Until then you stay on Flex 15."
+        }
+      ]
+    }
+  ]
+}
