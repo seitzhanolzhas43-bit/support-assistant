@@ -8,6 +8,7 @@ import { AppScreenView, HomeScreen } from "./components/PhoneScreens.tsx";
 import { Tour, type TourStep } from "./components/Tour.tsx";
 import { UnderTheHood } from "./components/UnderTheHood.tsx";
 
+const PHONE_HEIGHT = 780;
 const KEY_STORAGE = "brightwave-demo.anthropicApiKey";
 type Tab = "hood" | "decisions";
 
@@ -51,6 +52,16 @@ export function App() {
     }, 1500);
     return () => clearTimeout(timer);
   }, [closeAfterHandoff, assistant.handedOff, assistant.busy]);
+
+  // The phone keeps its 380x780 design and is zoomed down to fit short laptop screens below the header.
+  const headerRef = useRef<HTMLElement>(null);
+  const [phoneScale, setPhoneScale] = useState(1);
+  useEffect(() => {
+    const fit = () => setPhoneScale(Math.max(0.6, Math.min(1, (window.innerHeight - headerRef.current!.offsetHeight - 48) / PHONE_HEIGHT)));
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [mode]);
 
   const saveKey = (value: string) => {
     setApiKey(value);
@@ -134,7 +145,7 @@ export function App() {
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-slate-200 bg-white">
+      <header ref={headerRef} className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
           <div>
             <h1 className="text-lg font-semibold text-slate-900">AI support assistant inside a mobile app</h1>
@@ -172,9 +183,9 @@ export function App() {
         )}
       </header>
 
-      <main className="mx-auto grid max-w-6xl gap-8 px-6 py-8 lg:grid-cols-[400px_1fr]">
+      <main className="mx-auto grid max-w-6xl gap-8 px-6 py-6 lg:grid-cols-[400px_1fr]">
         <div className="flex justify-center">
-          <div data-tour="phone" className="relative h-[780px] w-[380px] shrink-0 rounded-[52px] border-[10px] border-slate-900 bg-slate-900 shadow-2xl">
+          <div data-tour="phone" style={{ zoom: phoneScale }} className="relative h-[780px] w-[380px] shrink-0 rounded-[52px] border-[10px] border-slate-900 bg-slate-900 shadow-2xl">
             <div className="relative h-full w-full overflow-hidden rounded-[42px] bg-white">
               <div className="absolute top-2 left-1/2 z-40 h-7 w-28 -translate-x-1/2 rounded-full bg-slate-900" />
               {screen === "home" ? (
@@ -221,7 +232,7 @@ export function App() {
               </button>
             ))}
           </div>
-          <div className="max-h-[720px] overflow-y-auto pr-1">
+          <div className="overflow-y-auto pr-1" style={{ maxHeight: Math.round(PHONE_HEIGHT * phoneScale) - 60 }}>
             {tab === "hood" ? <UnderTheHood entries={assistant.entries} /> : <DesignDecisions highlight={highlight} />}
           </div>
         </section>
